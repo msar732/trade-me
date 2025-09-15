@@ -95,7 +95,7 @@ class ProductionConfig:
     """Production-grade configuration for millions of users"""
     
     # Database Configuration (Production Ready)
-    DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./dealhub_production.db")
+    DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./teadehub_production.db")
     DATABASE_POOL_SIZE = int(os.getenv("DB_POOL_SIZE", "50"))
     DATABASE_MAX_OVERFLOW = int(os.getenv("DB_MAX_OVERFLOW", "100"))
     DATABASE_POOL_TIMEOUT = int(os.getenv("DB_POOL_TIMEOUT", "30"))
@@ -103,7 +103,7 @@ class ProductionConfig:
     
     # MongoDB Configuration (MongoDB TV Support)
     MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017/")
-    MONGODB_DB = os.getenv("MONGODB_DB", "dealhub_mongodb")
+    MONGODB_DB = os.getenv("MONGODB_DB", "teadehub_mongodb")
     MONGODB_MAX_POOL_SIZE = int(os.getenv("MONGODB_MAX_POOL_SIZE", "100"))
     MONGODB_MIN_POOL_SIZE = int(os.getenv("MONGODB_MIN_POOL_SIZE", "10"))
     
@@ -157,7 +157,7 @@ def setup_production_logging():
     # Setup file handler with rotation
     from logging.handlers import RotatingFileHandler
     file_handler = RotatingFileHandler(
-        'dealhub_production.log',
+        'teadehub_production.log',
         maxBytes=10*1024*1024,  # 10MB
         backupCount=10
     )
@@ -1234,7 +1234,7 @@ class ProductionValidationHelper:
         # Dictionary word check (simplified)
         common_words = {
             'password', 'welcome', 'admin', 'user', 'login', 'system',
-            'computer', 'internet', 'security', 'account', 'india', 'dealhub'
+            'computer', 'internet', 'security', 'account', 'india', 'teadehub'
         }
         
         password_lower = password.lower()
@@ -2886,7 +2886,7 @@ def register_user_simple():
         
         return jsonify({
             'success': True,
-            'message': 'Registration successful! Welcome to DealHub India!',
+            'message': 'Registration successful! Welcome to Teade Hub India!',
             'user': {
                 'id': user.id,
                 'email': user.email,
@@ -3090,7 +3090,7 @@ def register_user():
         
         return jsonify({
             'success': True,
-            'message': 'Registration successful! Welcome to DealHub India 🎉',
+            'message': 'Registration successful! Welcome to Teade Hub India 🎉',
             'user': {
                 'id': user.id,
                 'email': user.email,
@@ -5023,7 +5023,7 @@ def rate_limit_exceeded(error):
 
 # ==================== WEB SCRAPING SYSTEM ====================
 class RealWebScraper:
-    """Real web scraper for DealHub using requests and BeautifulSoup"""
+    """Real web scraper for Teade Hub using requests and BeautifulSoup"""
     
     def __init__(self):
         if not WEB_SCRAPING_AVAILABLE:
@@ -5703,7 +5703,7 @@ class TestRealWebScraper:
 
 def save_scraped_data_to_db(data, table_name='listings'):
     """Save scraped data to SQLite database"""
-    conn = sqlite3.connect('dealhub.db')
+    conn = sqlite3.connect('teadehub.db')
     cursor = conn.cursor()
     
     # Add source tracking columns if they don't exist
@@ -9267,7 +9267,7 @@ PRODUCTION_HTML_TEMPLATE = '''
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DealHub India - Enhanced Multi-Page Marketplace</title>
+    <title>Teade Hub India - Enhanced Multi-Page Marketplace</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     
@@ -10079,7 +10079,7 @@ PRODUCTION_HTML_TEMPLATE = '''
         <div class="nav-container">
             <div class="logo" onclick="showPage('home')">
                 <i class="fas fa-store"></i>
-                DealHub India
+                Teade Hub India
             </div>
             <div class="nav-actions">
                 <button class="btn btn-secondary" onclick="showPage('home')">
@@ -10350,7 +10350,7 @@ PRODUCTION_HTML_TEMPLATE = '''
         });
 
         function initializeApp() {
-            console.log('DealHub India - Multi-Page Marketplace Initialized');
+            console.log('Teade Hub India - Multi-Page Marketplace Initialized');
         }
 
         // Page Management
@@ -10859,7 +10859,7 @@ def internal_error(error):
 # ==================== MAIN APPLICATION ====================
 if __name__ == '__main__':
     print("""
-DEALHUB INDIA - PRODUCTION AI MARKETPLACE V5.0
+TEADE HUB INDIA - PRODUCTION AI MARKETPLACE V5.0
 ===============================================
 
 PREMIUM FEATURES:
