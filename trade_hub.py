@@ -1,3 +1,6 @@
+# ==================== TRADE HUB INDIA - PRODUCTION MARKETPLACE ====================
+# Advanced AI-Powered Trading Platform with Multi-Database Support
+# Built for Millions of Users with Enterprise-Grade Security
 # ==================== LIBRARY IMPORTS ====================
 import os
 import json
@@ -92,10 +95,13 @@ except ImportError as e:
 
 # ==================== PRODUCTION CONFIGURATION ====================
 class ProductionConfig:
-    """Production-grade configuration for millions of users"""
+    """
+    🏭 Production-grade configuration optimized for millions of users
+    Enterprise-level settings with advanced security and performance tuning
+    """
     
     # Database Configuration (Production Ready)
-    DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./dealhub_production.db")
+    DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./tradehub_production.db")
     DATABASE_POOL_SIZE = int(os.getenv("DB_POOL_SIZE", "50"))
     DATABASE_MAX_OVERFLOW = int(os.getenv("DB_MAX_OVERFLOW", "100"))
     DATABASE_POOL_TIMEOUT = int(os.getenv("DB_POOL_TIMEOUT", "30"))
@@ -103,7 +109,7 @@ class ProductionConfig:
     
     # MongoDB Configuration (MongoDB TV Support)
     MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017/")
-    MONGODB_DB = os.getenv("MONGODB_DB", "dealhub_mongodb")
+    MONGODB_DB = os.getenv("MONGODB_DB", "tradehub_mongodb")
     MONGODB_MAX_POOL_SIZE = int(os.getenv("MONGODB_MAX_POOL_SIZE", "100"))
     MONGODB_MIN_POOL_SIZE = int(os.getenv("MONGODB_MIN_POOL_SIZE", "10"))
     
@@ -157,7 +163,7 @@ def setup_production_logging():
     # Setup file handler with rotation
     from logging.handlers import RotatingFileHandler
     file_handler = RotatingFileHandler(
-        'dealhub_production.log',
+        'tradehub_production.log',
         maxBytes=10*1024*1024,  # 10MB
         backupCount=10
     )
@@ -1509,7 +1515,8 @@ def get_db():
         db.close()
 
 # ==================== PRODUCTION FLASK APP ====================
-app = Flask(__name__)
+# 🚀 Trade Hub Flask Application - Enterprise Grade
+app = Flask(__name__, static_folder=None, template_folder=None)
 
 # Production Configuration
 app.config['SECRET_KEY'] = config.SECRET_KEY
@@ -2886,7 +2893,7 @@ def register_user_simple():
         
         return jsonify({
             'success': True,
-            'message': 'Registration successful! Welcome to DealHub India!',
+            'message': 'Registration successful! Welcome to Trade Hub India!',
             'user': {
                 'id': user.id,
                 'email': user.email,
@@ -3090,7 +3097,7 @@ def register_user():
         
         return jsonify({
             'success': True,
-            'message': 'Registration successful! Welcome to DealHub India 🎉',
+            'message': 'Registration successful! Welcome to Trade Hub India 🎉',
             'user': {
                 'id': user.id,
                 'email': user.email,
@@ -5023,7 +5030,7 @@ def rate_limit_exceeded(error):
 
 # ==================== WEB SCRAPING SYSTEM ====================
 class RealWebScraper:
-    """Real web scraper for DealHub using requests and BeautifulSoup"""
+    """Real web scraper for Trade Hub using requests and BeautifulSoup"""
     
     def __init__(self):
         if not WEB_SCRAPING_AVAILABLE:
@@ -5703,7 +5710,7 @@ class TestRealWebScraper:
 
 def save_scraped_data_to_db(data, table_name='listings'):
     """Save scraped data to SQLite database"""
-    conn = sqlite3.connect('dealhub.db')
+    conn = sqlite3.connect('tradehub.db')
     cursor = conn.cursor()
     
     # Add source tracking columns if they don't exist
@@ -5740,7 +5747,7 @@ PRODUCTION_HTML_TEMPLATE = '''
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TradeIndia - Buy, Sell & Discover Amazing Deals</title>
+    <title>Trade Hub India - Buy, Sell & Discover Amazing Deals</title>
     <style>
         * {
             margin: 0;
@@ -9267,7 +9274,7 @@ PRODUCTION_HTML_TEMPLATE = '''
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DealHub India - Enhanced Multi-Page Marketplace</title>
+    <title>Trade Hub India - Enhanced Multi-Page Marketplace</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     
@@ -10079,7 +10086,7 @@ PRODUCTION_HTML_TEMPLATE = '''
         <div class="nav-container">
             <div class="logo" onclick="showPage('home')">
                 <i class="fas fa-store"></i>
-                DealHub India
+                Trade Hub India
             </div>
             <div class="nav-actions">
                 <button class="btn btn-secondary" onclick="showPage('home')">
@@ -10350,7 +10357,7 @@ PRODUCTION_HTML_TEMPLATE = '''
         });
 
         function initializeApp() {
-            console.log('DealHub India - Multi-Page Marketplace Initialized');
+            console.log('Trade Hub India - Multi-Page Marketplace Initialized');
         }
 
         // Page Management
@@ -10859,8 +10866,9 @@ def internal_error(error):
 # ==================== MAIN APPLICATION ====================
 if __name__ == '__main__':
     print("""
-DEALHUB INDIA - PRODUCTION AI MARKETPLACE V5.0
-===============================================
+🚀 TRADE HUB INDIA - PRODUCTION AI MARKETPLACE V5.0 🚀
+=========================================================
+🌟 Advanced Trading Platform for the Digital Age 🌟
 
 PREMIUM FEATURES:
 - Production-Ready for Millions of Users
